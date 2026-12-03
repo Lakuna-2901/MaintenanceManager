@@ -1,6 +1,8 @@
 package io.github.jeremgamer.maintenancemanager;
 
 import java.io.File;
+import java.lang.management.ManagementFactory;
+import com.sun.management.OperatingSystemMXBean;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -22,17 +24,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
-import org.hyperic.sigar.CpuPerc;
-import org.hyperic.sigar.Mem;
-import org.hyperic.sigar.Sigar;
-import org.hyperic.sigar.SigarException;
 
 public abstract class MaintenanceUtils {
 
 	private static boolean backingUp = false;
 	private static ArrayList<String> disabledPlugins = new ArrayList<String>();
 
-	private static final String[] LIBRARIES = {"sigar-x86-winnt.dll" , "sigar-amd64-winnt.dll" , "libsigar-amd64-linux.so" , "libsigar-x86-linux.so" , "libsigar-universal-macosx.dylib" , "libsigar-universal64-macosx.dylib"}; 
 
 	public static Plugin getPluginIgnoreCase(final String pluginName) {
 		for(final Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
@@ -71,9 +68,9 @@ public abstract class MaintenanceUtils {
 			disabledPlugins.remove(plugin.getName());
 			MaintenanceManager.getInstance().getCustomConfig().set("disabledPlugins", disabledPlugins);            	 
 			MaintenanceManager.getInstance().saveConfig();
-			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("pluginEnabled").replaceAll("&", "ง").replaceAll("<plugin>", plugin.getName()) );
+			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("pluginEnabled").replaceAll("&", "ยง").replaceAll("<plugin>", plugin.getName()) );
 		} catch (NullPointerException e1) {
-			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("pluginManagementArgumentErrorEnable").replaceAll("&", "ง"));
+			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("pluginManagementArgumentErrorEnable").replaceAll("&", "ยง"));
 		}
 	}
 
@@ -84,9 +81,9 @@ public abstract class MaintenanceUtils {
 			disabledPlugins.add(plugin.getName());
 			MaintenanceManager.getInstance().getCustomConfig().set("disabledPlugins", disabledPlugins);            	 
 			MaintenanceManager.getInstance().saveConfig();
-			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("pluginDisabled").replaceAll("&", "ง").replaceAll("<plugin>", plugin.getName()) );
+			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("pluginDisabled").replaceAll("&", "ยง").replaceAll("<plugin>", plugin.getName()) );
 		} catch (NullPointerException e1) {
-			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("pluginManagementArgumentErrorDisable").replaceAll("&", "ง"));
+			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("pluginManagementArgumentErrorDisable").replaceAll("&", "ยง"));
 		}
 	}
 
@@ -102,7 +99,7 @@ public abstract class MaintenanceUtils {
 					MaintenanceManager.getInstance().getLogger().warning("Failed to create backup folder...");
 			}
 
-			MaintenanceManager.getInstance().getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("backingUpMessage").replaceAll("&", "ง") );
+			MaintenanceManager.getInstance().getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("backingUpMessage").replaceAll("&", "ยง") );
 			MaintenanceManager.getInstance().getLogger().info("Backing up...");
 
 
@@ -114,7 +111,7 @@ public abstract class MaintenanceUtils {
 				@Override
 				public void run() {
 					if(sender != null)
-						sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("backupSuccess").replaceAll("&", "ง") );
+						sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("backupSuccess").replaceAll("&", "ยง") );
 
 					MaintenanceManager.getInstance().getServer().dispatchCommand(MaintenanceManager.getInstance().getServer().getConsoleSender(), "save-on");
 					backingUp = false;
@@ -125,7 +122,7 @@ public abstract class MaintenanceUtils {
 
 		} else {
 			if(sender != null)
-				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("alreadyBackingUp").replaceAll("&", "ง") );
+				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("alreadyBackingUp").replaceAll("&", "ยง") );
 		}
 	}
 
@@ -188,58 +185,28 @@ public abstract class MaintenanceUtils {
 		MaintenanceManager.getInstance().getLogger().info("Backup success!");
 	}
 
-	public static int getCpuUsage() throws SigarException {
-
-		Sigar sigar = new Sigar();
-		CpuPerc cpu = sigar.getCpuPerc();
-		double cpuUsage = cpu.getUser() * 100 + cpu.getSys() * 100 ;
-		int display = (int)cpuUsage;
-		return display;
+// Port: SIGAR (discontinued native library, natives not even bundled in the
+	// upstream repo) replaced with the JDK's OperatingSystemMXBean.
+	private static OperatingSystemMXBean osBean() {
+		return (OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
 	}
 
-	public static int getMemUsagePercent() throws SigarException {
-
-		Sigar sigar = new Sigar();
-		Mem mem = null;
-		try {
-			mem = sigar.getMem();
-		} catch (SigarException se) {
-			se.printStackTrace();
-		}
-		double MEMUse = mem.getUsedPercent();
-		int displayPercent = (int) MEMUse;
-		return displayPercent;
-	}
-	public static long getMemUsage() throws SigarException {
-
-		Sigar sigar = new Sigar();
-		Mem mem = null;
-		try {
-			mem = sigar.getMem();
-		} catch (SigarException se) {
-			se.printStackTrace();
-		}
-		long MEMUse = mem.getUsed() / 1024 / 1024;
-		return MEMUse;
+	public static int getCpuUsage() {
+		double load = osBean().getCpuLoad();
+		if (load < 0) load = 0;
+		return (int) (load * 100);
 	}
 
-	public static boolean loadLibraries() throws IOException {
-		for(String s : LIBRARIES) {
-			File lib = new File(new File("").getAbsolutePath() + "/" + s);		
-			InputStream input = MaintenanceManager.class.getResourceAsStream(s);
-			if(input == null)
-				return false;
-			OutputStream output = new FileOutputStream(lib);
-			byte[] buf = new byte[8192];
-			int len;
-			while ( (len=input.read(buf)) > 0 ) {
-				output.write(buf, 0, len);
-			}
-			output.flush();
-			input.close();
-			output.close();
-		}
-		return true;
+	public static int getMemUsagePercent() {
+		long total = osBean().getTotalMemorySize();
+		long free = osBean().getFreeMemorySize();
+		if (total <= 0) return 0;
+		return (int) ((total - free) * 100 / total);
+	}
+
+	public static long getMemUsage() {
+		long used = osBean().getTotalMemorySize() - osBean().getFreeMemorySize();
+		return used / 1024 / 1024;
 	}
 
 }

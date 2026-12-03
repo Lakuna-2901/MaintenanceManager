@@ -4,7 +4,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.hyperic.sigar.SigarException;
 
 import io.github.jeremgamer.maintenancemanager.MaintenanceManager;
 import io.github.jeremgamer.maintenancemanager.MaintenanceUtils;
@@ -19,11 +18,7 @@ public class RamCommand implements CommandExecutor {
 
 				@Override
 				public void run() {
-					try {
-						sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("ramUsage").replaceAll("&", "ง").replaceAll("<ram%>", String.valueOf(MaintenanceUtils.getMemUsagePercent())).replaceAll("<ram>", String.valueOf(MaintenanceUtils.getMemUsage())));
-					} catch (SigarException e) {
-						e.printStackTrace();
-					}
+						sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("ramUsage").replaceAll("&", "ยง").replaceAll("<ram%>", String.valueOf(MaintenanceUtils.getMemUsagePercent())).replaceAll("<ram>", String.valueOf(MaintenanceUtils.getMemUsage())));
 				}
 
 			});

@@ -109,11 +109,9 @@ public class MaintenanceManager extends JavaPlugin {
 		this.handler = new Handler();
 		upToDate = checkUpdate();
 		initEvents();
-		try {
-			libsLoaded = MaintenanceUtils.loadLibraries();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+		// Port: SIGAR native libraries are gone (JDK OperatingSystemMXBean is
+		// used instead), so the cpu/ram commands are always available.
+		libsLoaded = true;
 		registerCommands();
 	}
 
@@ -142,7 +140,7 @@ public class MaintenanceManager extends JavaPlugin {
 		upToDate = checkUpdate();
 		for(Player p : Bukkit.getOnlinePlayers())
 			if (!isUpToDate() && p.isOp())
-				p.sendMessage("§c§lYour MaintenanceManager is outdated! \n§6§oGet the latest version here: §e§n" + DOWNLOAD_ADDRESS);
+				p.sendMessage("Â§cÂ§lYour MaintenanceManager is outdated! \nÂ§6Â§oGet the latest version here: Â§eÂ§n" + DOWNLOAD_ADDRESS);
 	}
 
 	private void initConfig() {

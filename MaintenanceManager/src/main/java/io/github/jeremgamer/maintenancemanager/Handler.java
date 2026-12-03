@@ -81,20 +81,20 @@ public class Handler {
 				maintenanceTime = true;
 				MaintenanceManager.getInstance().getCustomConfig().set("maintenanceModeOnStart", true);	 
 				MaintenanceManager.getInstance().saveConfig();
-				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceStart").replaceAll("&", "ง") );
+				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceStart").replaceAll("&", "ยง") );
 				Bukkit.getScheduler().runTask(MaintenanceManager.getInstance(), new Runnable() {
 					@Override
 					public void run() {
 						for (Player player: Bukkit.getServer().getOnlinePlayers())
 							if ( !player.hasPermission( "maintenance.access" ) && !player.isOp() ) 
-								player.kickPlayer( MaintenanceManager.getInstance().getCustomConfig().getString("kickMessage").replaceAll("&", "ง") );
+								player.kickPlayer( MaintenanceManager.getInstance().getCustomConfig().getString("kickMessage").replaceAll("&", "ยง") );
 					}
 
 				});
 			} else
-				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyScheduled").replaceAll("&", "ง") );
+				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyScheduled").replaceAll("&", "ยง") );
 		} else
-			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyLaunched").replaceAll("&", "ง") );
+			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyLaunched").replaceAll("&", "ยง") );
 	}
 
 	public void normalMaintenance() {
@@ -103,13 +103,13 @@ public class Handler {
 				maintenanceTime = true;
 				MaintenanceManager.getInstance().getCustomConfig().set("maintenanceModeOnStart", true);	 
 				MaintenanceManager.getInstance().saveConfig();
-				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceStart").replaceAll("&", "ง") );
+				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceStart").replaceAll("&", "ยง") );
 				Bukkit.getScheduler().runTask(MaintenanceManager.getInstance(), new Runnable() {
 					@Override
 					public void run() {
 						for (Player player: Bukkit.getServer().getOnlinePlayers())
 							if ( !player.hasPermission( "maintenance.access" ) && !player.isOp() ) 
-								player.kickPlayer( MaintenanceManager.getInstance().getCustomConfig().getString("kickMessage").replaceAll("&", "ง") );
+								player.kickPlayer( MaintenanceManager.getInstance().getCustomConfig().getString("kickMessage").replaceAll("&", "ยง") );
 					}
 
 				});
@@ -124,7 +124,7 @@ public class Handler {
 					normalMaintenance();
 					return;
 				}
-				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(scheduleTime))) );
+				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(scheduleTime))) );
 				setScheduleTime(scheduleTime*60);
 				scheduleEnabled = true;
 				scheduleTask = Bukkit.getScheduler().scheduleAsyncRepeatingTask(MaintenanceManager.getInstance(), new Runnable() {
@@ -138,23 +138,23 @@ public class Handler {
 							Bukkit.getScheduler().cancelTask(scheduleTask);
 							normalMaintenance();
 						} else if(getScheduleTime() == 60)
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleLessThanOneMinute").replaceAll("&", "ง") );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleLessThanOneMinute").replaceAll("&", "ยง") );
 						else if(((getScheduleTime() == 60*2 && scheduleTime > 2) ||
 								(getScheduleTime() == 60*3 && scheduleTime > 3) ||
 								(getScheduleTime() == 60*4 && scheduleTime > 4) ||
 								(getScheduleTime() == 60*5 && scheduleTime > 5)))
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
 						else if(getScheduleTime() == (scheduleTime*60 / 2) && getScheduleTime() > 60)
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
 						else if(getScheduleTime() <= 10)
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessageSeconds").replaceAll("&", "ง").replaceAll("<seconds>", String.valueOf(getScheduleTime())) );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessageSeconds").replaceAll("&", "ยง").replaceAll("<seconds>", String.valueOf(getScheduleTime())) );
 					}
 
 				}, 0L , 20L);
 			} else
-				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyScheduled").replaceAll("&", "ง") );
+				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyScheduled").replaceAll("&", "ยง") );
 		} else
-			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyLaunched").replaceAll("&", "ง") );
+			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyLaunched").replaceAll("&", "ยง") );
 	}
 
 	@SuppressWarnings("deprecation")
@@ -165,7 +165,7 @@ public class Handler {
 					maintenanceWithDuration(duration);
 					return;
 				}
-				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(scheduleTime))) );
+				Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(scheduleTime))) );
 				setScheduleTime(scheduleTime*60);
 				scheduleEnabled = true;
 				scheduleTask = Bukkit.getScheduler().scheduleAsyncRepeatingTask(MaintenanceManager.getInstance(), new Runnable() {
@@ -179,23 +179,23 @@ public class Handler {
 							Bukkit.getScheduler().cancelTask(scheduleTask);
 							maintenanceWithDuration(duration);
 						} else if(getScheduleTime() == 60)
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleLessThanOneMinute").replaceAll("&", "ง") );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleLessThanOneMinute").replaceAll("&", "ยง") );
 						else if(((getScheduleTime() == 60*2 && scheduleTime > 2) ||
 								(getScheduleTime() == 60*3 && scheduleTime > 3) ||
 								(getScheduleTime() == 60*4 && scheduleTime > 4) ||
 								(getScheduleTime() == 60*5 && scheduleTime > 5)))
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
 						else if(getScheduleTime() == (scheduleTime*60 / 2) && getScheduleTime() > 60)
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessage").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(getScheduleTime()/60))) );
 						else if(getScheduleTime() <= 10)
-							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessageSeconds").replaceAll("&", "ง").replaceAll("<seconds>", String.valueOf(getScheduleTime())) );
+							Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleMessageSeconds").replaceAll("&", "ยง").replaceAll("<seconds>", String.valueOf(getScheduleTime())) );
 					}
 
 				}, 0L , 20L);
 			} else
-				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyScheduled").replaceAll("&", "ง") );
+				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyScheduled").replaceAll("&", "ยง") );
 		} else
-			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyLaunched").replaceAll("&", "ง") );
+			sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceAlreadyLaunched").replaceAll("&", "ยง") );
 	}
 
 	@SuppressWarnings("deprecation")
@@ -230,10 +230,10 @@ public class Handler {
 			}
 			maintenanceTime = false;
 			MaintenanceManager.getInstance().getCustomConfig().set("maintenanceModeOnStart", false);
-			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceEnd").replaceAll("&", "ง") );                	 
+			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceEnd").replaceAll("&", "ยง") );                	 
 			MaintenanceManager.getInstance().saveConfig();			
 		} else
-			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("noMaintenanceLaunched").replaceAll("&", "ง"));
+			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("noMaintenanceLaunched").replaceAll("&", "ยง"));
 	}
 
 	public void stopMaintenance() {
@@ -245,7 +245,7 @@ public class Handler {
 			}
 			maintenanceTime = false;
 			MaintenanceManager.getInstance().getCustomConfig().set("maintenanceModeOnStart", false);
-			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceEnd").replaceAll("&", "ง") );                	 
+			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceEnd").replaceAll("&", "ยง") );                	 
 			MaintenanceManager.getInstance().saveConfig();			
 		}
 	}
@@ -255,7 +255,7 @@ public class Handler {
 			Bukkit.getScheduler().cancelTask(scheduleTask);
 			scheduleEnabled = false;
 			scheduleTime = -1;
-			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleCanceled").replaceAll("&", "ง") );
+			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleCanceled").replaceAll("&", "ยง") );
 		}
 	}
 
@@ -264,9 +264,9 @@ public class Handler {
 			Bukkit.getScheduler().cancelTask(scheduleTask);
 			scheduleEnabled = false;
 			scheduleTime = -1;
-			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleCanceled").replaceAll("&", "ง") );
+			Bukkit.getServer().broadcastMessage( MaintenanceManager.getInstance().getCustomConfig().getString("scheduleCanceled").replaceAll("&", "ยง") );
 		} else
-			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("noMaintenanceScheduled").replaceAll("&", "ง"));
+			sender.sendMessage(MaintenanceManager.getInstance().getCustomConfig().getString("noMaintenanceScheduled").replaceAll("&", "ยง"));
 	}
 
 }

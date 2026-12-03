@@ -32,16 +32,19 @@ public class ListPingEvent implements Listener {
 
 		File srcIcon = new File(new File("").getAbsolutePath() + "/maintenance-icon.png");
 		if (!srcIcon.exists()) {
-			try (InputStream input = MaintenanceManager.class.getResourceAsStream("maintenance-icon.png");
-					OutputStream output = new FileOutputStream(srcIcon)) {
-				byte[] buf = new byte[8192];
-				int len;
-				while ( (len=input.read(buf)) > 0 ) {
-					output.write(buf, 0, len);
+			// Port fix: guard against a missing bundled icon resource (the
+			// upstream code threw a NullPointerException in that case).
+			try (InputStream input = MaintenanceManager.class.getResourceAsStream("maintenance-icon.png")) {
+				if (input != null) {
+					try (OutputStream output = new FileOutputStream(srcIcon)) {
+						byte[] buf = new byte[8192];
+						int len;
+						while ( (len=input.read(buf)) > 0 ) {
+							output.write(buf, 0, len);
+						}
+						output.flush();
+					}
 				}
-				output.flush();
-				input.close();
-				output.close();
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
@@ -50,7 +53,9 @@ public class ListPingEvent implements Listener {
 		BufferedImage maintenanceImage;
 		try {
 			maintenanceImage = ImageIO.read(icon);
-			maintenanceIcon = Bukkit.getServer().loadServerIcon(maintenanceImage);
+			if (maintenanceImage != null) {
+				maintenanceIcon = Bukkit.getServer().loadServerIcon(maintenanceImage);
+			}
 		} catch (Exception e) {
 			MaintenanceManager.getInstance().getLogger().severe(e.getMessage());
 		}
@@ -66,15 +71,15 @@ public class ListPingEvent implements Listener {
 			if (MaintenanceManager.getHandler().isDurationEnabled()) {
 				try {
 					if (MaintenanceManager.getHandler().getRemainingTime() / 60 < 1) {
-						event.setMotd( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceWithDurationMOTDLessThanOneMinute").replaceAll("&", "ง"));
+						event.setMotd( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceWithDurationMOTDLessThanOneMinute").replaceAll("&", "ยง"));
 					} else {
-						event.setMotd( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceWithDurationMOTD").replaceAll("&", "ง").replaceAll("<minutes>", String.valueOf((int)(MaintenanceManager.getHandler().getRemainingTime() / 60))));
+						event.setMotd( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceWithDurationMOTD").replaceAll("&", "ยง").replaceAll("<minutes>", String.valueOf((int)(MaintenanceManager.getHandler().getRemainingTime() / 60))));
 					}
 				} catch (NumberFormatException e){
-					MaintenanceManager.getInstance().getLogger().info(MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorDuration").replaceAll("&", "ง"));
+					MaintenanceManager.getInstance().getLogger().info(MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorDuration").replaceAll("&", "ยง"));
 				}
 			} else {
-				event.setMotd( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceMOTD").replaceAll("&", "ง") );
+				event.setMotd( MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceMOTD").replaceAll("&", "ยง") );
 			}
 			try {
 				event.setServerIcon(maintenanceIcon); 

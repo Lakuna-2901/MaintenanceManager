@@ -4,7 +4,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.hyperic.sigar.SigarException;
 
 import io.github.jeremgamer.maintenancemanager.MaintenanceManager;
 import io.github.jeremgamer.maintenancemanager.MaintenanceUtils;
@@ -19,11 +18,7 @@ public class CpuCommand implements CommandExecutor {
 
 				@Override
 				public void run() {
-					try {
-						sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("cpuUsage").replaceAll("&", "ง").replaceAll("<cpu>", String.valueOf(MaintenanceUtils.getCpuUsage())));
-					} catch (SigarException e) {
-						e.printStackTrace();
-					}
+						sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("cpuUsage").replaceAll("&", "ยง").replaceAll("<cpu>", String.valueOf(MaintenanceUtils.getCpuUsage())));
 				}
 				
 			});

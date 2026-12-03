@@ -29,7 +29,7 @@ public class MaintenanceCommand implements CommandExecutor {
 			BufferedReader bw = new BufferedReader(isr);
 			for (int i = 0; i < 14 ; i++) {
 				help += bw.readLine() + "\n";
-				help = help.replaceAll("&", "§");
+				help = help.replaceAll("&", "Â§");
 			}
 		} catch (IOException e) {
 			MaintenanceManager.getInstance().getLogger().warning(e.getMessage());
@@ -43,9 +43,9 @@ public class MaintenanceCommand implements CommandExecutor {
 		}
 		if (args[0].equalsIgnoreCase( "reload" ) && sender.hasPermission("maintenance.reload")) {
 			if(sender instanceof Player)
-				sender.sendMessage( "§2§oReloading..." );
+				sender.sendMessage( "Â§2Â§oReloading..." );
 			MaintenanceManager.getInstance().reload();
-			sender.sendMessage( "§2§oMaintenanceManager config reloaded!" );
+			sender.sendMessage( "Â§2Â§oMaintenanceManager config reloaded!" );
 			return true;
 		} else if (args[0].equalsIgnoreCase( "on" ) && sender.hasPermission("maintenance.maintenance")) {	
 
@@ -57,7 +57,7 @@ public class MaintenanceCommand implements CommandExecutor {
 					int scheduleTime = Integer.parseInt(args[1]);
 					MaintenanceManager.getHandler().scheduledMaintenance(sender, scheduleTime);
 				} catch (NumberFormatException e){
-					sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorSchedule").replaceAll("&", "§") );
+					sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorSchedule").replaceAll("&", "Â§") );
 					return true;
 				}
 
@@ -66,14 +66,14 @@ public class MaintenanceCommand implements CommandExecutor {
 				try {
 					scheduleTime = Integer.parseInt(args[1]);
 				} catch (NumberFormatException e){
-					sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorSchedule").replaceAll("&", "§") );
+					sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorSchedule").replaceAll("&", "Â§") );
 					return true;
 				}
 				int duration;
 				try {
 					duration = Integer.parseInt(args[2]);
 				} catch (NumberFormatException e){
-					sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorDuration").replaceAll("&", "§") );
+					sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("inputErrorDuration").replaceAll("&", "Â§") );
 					return true;
 				}
 				MaintenanceManager.getHandler().scheduledMaintenance(sender, scheduleTime, duration);
@@ -88,13 +88,13 @@ public class MaintenanceCommand implements CommandExecutor {
 			if (args.length == 2) 
 				MaintenanceUtils.disablePlugin(sender, args[1]);
 			else
-				sender.sendMessage(MaintenanceManager.getInstance(). getCustomConfig().getString("pluginManagementArgumentErrorDisable").replaceAll("&", "§") );
+				sender.sendMessage(MaintenanceManager.getInstance(). getCustomConfig().getString("pluginManagementArgumentErrorDisable").replaceAll("&", "Â§") );
 			return true;
 		} else if (args[0].equalsIgnoreCase( "enable" ) && sender.hasPermission( "maintenance.manage.plugins")) {
 			if (args.length == 2)
 				MaintenanceUtils.enablePlugin(sender, args[1]);
 			else
-				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("pluginManagementArgumentErrorEnable").replaceAll("&", "§") );
+				sender.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("pluginManagementArgumentErrorEnable").replaceAll("&", "Â§") );
 			return true;
 		} else if (args[0].equalsIgnoreCase( "cancel" ) && sender.hasPermission( "maintenance.maintenance.cancel" ) && args.length == 1) {
 			MaintenanceManager.getHandler().cancelSchedule(sender);

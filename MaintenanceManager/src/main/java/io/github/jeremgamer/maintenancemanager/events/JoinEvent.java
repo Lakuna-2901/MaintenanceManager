@@ -20,14 +20,14 @@ public class JoinEvent implements Listener {
 		Player player = event.getPlayer();
 		if (MaintenanceManager.getHandler().isOn()) {
 			if(!player.hasPermission("maintenance.access")) {
-					player.kickPlayer(MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceMessage").replaceAll("&", "§") );
+					player.kickPlayer(MaintenanceManager.getInstance().getCustomConfig().getString("maintenanceMessage").replaceAll("&", "Â§") );
 					return;
 			} else
-				player.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("loginMessage").replaceAll("&", "§") );
+				player.sendMessage( MaintenanceManager.getInstance().getCustomConfig().getString("loginMessage").replaceAll("&", "Â§") );
 		}
 
 		if (!MaintenanceManager.isUpToDate() && player.isOp()) {
-			player.sendMessage("§c§lYour MaintenanceManager is outdated! \n§6§oGet the latest version here: §e§n" + MaintenanceManager.DOWNLOAD_ADDRESS);
+			player.sendMessage("Â§cÂ§lYour MaintenanceManager is outdated! \nÂ§6Â§oGet the latest version here: Â§eÂ§n" + MaintenanceManager.DOWNLOAD_ADDRESS);
 		}    	
 	}
 
