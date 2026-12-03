@@ -199,3 +199,16 @@ To set up Maintenance Manager, simply download the jar file and put it into "plu
 #Feedback:
 
 Your opinion is important for me! Please write a comment below and let me know what you think, what you would like to see in the plugin or what you would like to change! Please report me any bug you have. :) I want to make the best maintenance plugin for Bukkit, and to do that, I need your feedback! Thank you for your time.
+
+---
+
+## Revival port — Paper 1.21.1
+
+This repository is an unofficial revival fork of [System-Glitch/MaintenanceManager](https://github.com/System-Glitch/MaintenanceManager). The original project is no longer maintained for current servers, so it has been ported to **Paper 1.21.1** (Java 21). All credit for the original plugin goes to its original author(s). The original license and copyright notices are preserved unchanged — see `LICENSE` in this repository (license: Apache-2.0).
+
+Current port version: **2.2-lakuna.1** — see [CHANGELOG.md](CHANGELOG.md) for the port's change history.
+
+What changed in the port:
+- Maven build added; Paper API 1.21.1; Java 21; sources converted from Latin-1 to UTF-8. Commons Compress / Commons IO are shaded.
+- CPU/RAM metrics: the discontinued SIGAR native library was replaced with the JDK's OperatingSystemMXBean, so /cpu and /ram are always available.
+- Fixed an enable-time NPE: maintenance-icon.png was missing from the original repository; a null guard was added and a 64x64 icon is now bundled.
