@@ -1,6 +1,6 @@
 name: MaintenanceManager
 main: io.github.jeremgamer.maintenancemanager.MaintenanceManager
-version: 2.2-lakuna.1
+version: 2.2-lakuna.2
 api-version: '1.21'
 commands:
    maintenance:

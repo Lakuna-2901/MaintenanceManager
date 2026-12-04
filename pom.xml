@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.jeremgamer</groupId>
     <artifactId>MaintenanceManager</artifactId>
-    <version>2.2-lakuna.1</version>
+    <version>2.2-lakuna.2</version>
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>

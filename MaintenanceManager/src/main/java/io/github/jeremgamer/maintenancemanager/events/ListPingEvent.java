@@ -34,7 +34,7 @@ public class ListPingEvent implements Listener {
 		if (!srcIcon.exists()) {
 			// Port fix: guard against a missing bundled icon resource (the
 			// upstream code threw a NullPointerException in that case).
-			try (InputStream input = MaintenanceManager.class.getResourceAsStream("maintenance-icon.png")) {
+			try (InputStream input = MaintenanceManager.class.getResourceAsStream("/maintenance-icon.png")) {
 				if (input != null) {
 					try (OutputStream output = new FileOutputStream(srcIcon)) {
 						byte[] buf = new byte[8192];
